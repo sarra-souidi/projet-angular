@@ -1,0 +1,19 @@
+<section class="detail">
+  @if (conference) {
+    <img [src]="conference.picture" [alt]="conference.title" class="detail-img" />
+
+    <h2>{{ conference.title | uppercase }}</h2>
+    <p class="description">{{ conference.description }}</p>
+
+    <div class="infos">
+      <p><strong>📅 Date :</strong> {{ conference.date | date: 'dd/MM/yyyy' }}</p>
+      <p><strong>📍 Lieu :</strong> {{ conference.place }}</p>
+      <p><strong>👥 Participants :</strong> {{ conference.nbParticipants }} / {{ conference.maxParticipants }}</p>
+      <p><strong>🎟️ Places restantes :</strong> {{ conference.maxParticipants - conference.nbParticipants }}</p>
+    </div>
+  } @else {
+    <h2>Conférence introuvable</h2>
+  }
+
+  <a routerLink="/list" class="btn btn-outline-primary mt-3">← Retour à la liste</a>
+</section>

@@ -7,32 +7,23 @@
     </div>
   </div>
 
-  <!-- Two-way binding [(ngModel)] : recherche -->
   <input type="text" class="form-control search mb-4"
          placeholder="Taper le titre de la conférence"
          [(ngModel)]="searchTitle" />
 
   <div class="row g-3">
-    <!-- @for : parcourir la liste -->
     @for (conf of list; track conf.id) {
-
-      <!-- @if : filtre de recherche (partie ou totalité du titre) -->
       @if (conf.title.toLowerCase().includes(searchTitle.toLowerCase())) {
-
-        <!-- @let : places restantes -->
         @let reste = conf.maxParticipants - conf.nbParticipants;
 
         <div class="col-12 col-md-6 col-lg-4">
           <div class="conf-card">
-            <!-- Pipe uppercase -->
+            <img [src]="conf.picture" [alt]="conf.title" class="conf-img" />
             <h5>{{ conf.title | uppercase }}</h5>
-            <!-- Pipe date -->
             <p><strong>Date :</strong> {{ conf.date | date: 'dd/MM/yyyy' }}</p>
             <p><strong>Lieu :</strong> {{ conf.place }}</p>
             <p><strong>Places restantes :</strong> {{ reste }}</p>
 
-            <!-- Directive ngClass : couleur du bouton -->
-            <!-- Event binding (click) : +1 participant -->
             <button class="btn-inscrire"
                     [ngClass]="{
                       'vert': reste >= 10,
@@ -46,9 +37,7 @@
           </div>
         </div>
       }
-
     } @empty {
-      <!-- Message si aucune conférence -->
       <p class="text-center text-muted">Aucune conférence enregistrée.</p>
     }
   </div>
