@@ -7,6 +7,7 @@
     </div>
   </div>
 
+  <!-- Two-way binding : recherche -->
   <input type="text" class="form-control search mb-4"
          placeholder="Taper le titre de la conférence"
          [(ngModel)]="searchTitle" />
@@ -17,13 +18,16 @@
         @let reste = conf.maxParticipants - conf.nbParticipants;
 
         <div class="col-12 col-md-6 col-lg-4">
-          <div class="conf-card">
+          <!-- Toute la carte est cliquable → page détail selon l'id -->
+          <div class="conf-card" [routerLink]="['/conference', conf.id]">
             <img [src]="conf.picture" [alt]="conf.title" class="conf-img" />
+
             <h5>{{ conf.title | uppercase }}</h5>
             <p><strong>Date :</strong> {{ conf.date | date: 'dd/MM/yyyy' }}</p>
             <p><strong>Lieu :</strong> {{ conf.place }}</p>
             <p><strong>Places restantes :</strong> {{ reste }}</p>
 
+            <!-- $event.stopPropagation() : le clic sur le bouton n'ouvre pas le détail -->
             <button class="btn-inscrire"
                     [ngClass]="{
                       'vert': reste >= 10,
@@ -31,7 +35,7 @@
                       'rouge': reste == 0
                     }"
                     [disabled]="reste == 0"
-                    (click)="participate(conf)">
+                    (click)="participate(conf); $event.stopPropagation()">
               S'inscrire
             </button>
           </div>
