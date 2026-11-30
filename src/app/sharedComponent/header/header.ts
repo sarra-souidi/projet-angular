@@ -1,12 +1,10 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-header',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
-export class Header {
-  appName: string = 'Conference App';
-  welcome: string = 'Bienvenue sur votre espace utilisateur';
-}
+export class Header {}

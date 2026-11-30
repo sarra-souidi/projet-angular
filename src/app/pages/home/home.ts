@@ -6,6 +6,7 @@ import { ConferenceList } from '../../components/conference-list/conference-list
 
 @Component({
   selector: 'app-home',
+  standalone: true,
   imports: [Profile, FriendsList, Notifications, ConferenceList],
   templateUrl: './home.html',
   styleUrl: './home.css',
